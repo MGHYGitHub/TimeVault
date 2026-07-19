@@ -2,6 +2,7 @@
 [Bb]in/
 [Oo]bj/
 publish/
+installer-output/
 verify-*/
 
 # IDE and user files

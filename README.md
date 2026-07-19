@@ -98,6 +98,22 @@ dotnet publish -c Release -o publish\TimeVault
 
 发布目录中不包含 `.cs` 源文件或 `.pdb` 调试符号。请将整个目录作为发布包，不要只复制一个 EXE。
 
+### 生成 Windows 安装包
+
+项目包含 [installer/TimeVault.iss](installer/TimeVault.iss) 安装脚本，使用 [Inno Setup 6](https://jrsoftware.org/isinfo.php) 生成标准 Windows 安装程序。
+
+1. 安装 Inno Setup 6。
+2. 先执行上面的 `dotnet publish -c Release -o publish\TimeVault`。
+3. 在 VS Code 终端执行：
+
+```powershell
+& 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' .\installer\TimeVault.iss
+```
+
+4. 安装程序将生成在 `installer-output\TimeVault-Setup-0.1.0.exe`。
+
+该安装包会创建开始菜单快捷方式、可选桌面快捷方式及卸载项。当前采用每用户安装，不要求管理员权限；目标电脑仍需安装 .NET 10 Desktop Runtime。
+
 如需生成无需安装 .NET Runtime 的单文件版本，可在具备网络访问的开发环境中执行：
 
 ```powershell
@@ -178,4 +194,3 @@ MainWindow（计划调度、状态显示、界面锁）
 ## 作者
 
 **MGHYGitHub**
-
