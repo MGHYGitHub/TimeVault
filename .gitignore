@@ -1,0 +1,21 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+publish/
+verify-*/
+
+# IDE and user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local application data and exports
+*.timevault.json
+data.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
